@@ -10,7 +10,74 @@ Before diving into the details, make sure you've [installed the SDK](#installati
 
 ### [Installation](#installation)
 
-Get detailed instructions on how to add the Clerk Java SDK to your project using Maven.
+### Prerequisites
+
+For ease of using this library with frameworks like Quarkus, the Clerk Java SDK doesn't include any HTTP client
+implementation. Instead, you need to provide your own RequestAdapter.
+
+#### Using Quarkus
+
+When using quarkus you can use this quarkus extension:
+
+```xml
+
+<dependency>
+    <TODO></TODO>
+</dependency>
+
+```
+
+#### Using Basic Java
+
+If you are using basic java, you need to add one of those three dependencies:
+
+OKHTTP:
+
+```xml
+
+<dependency>
+    <groupId>com.microsoft.kiota</groupId>
+    <artifactId>microsoft-kiota-http-okHttp</artifactId>
+    <version>VERSION</version>
+</dependency>
+
+```
+
+If you want to use Vert.x:
+
+```xml
+
+<dependency>
+    <groupId>io.kiota</groupId>
+    <artifactId>kiota-http-vertx</artifactId>
+    <version>VERSION</version>
+</dependency>
+
+```
+
+For basic java:
+
+```xml
+
+<dependency>
+    <groupId>io.kiota</groupId>
+    <artifactId>kiota-http-jdk</artifactId>
+    <version>VERSION</version>
+</dependency>
+
+```
+
+### Setting Up
+
+For simplicity we will use the OkHttp implementation in this example. You can use any other implementation you want. If
+you want to know more you can check
+the [Kiota documentation](https://learn.microsoft.com/en-us/openapi/kiota/quickstarts/java).
+
+```java
+final ApiKeyAuthenticationProvider authProvider = new ApiKeyAuthenticationProvider("token", "authorization", ApiKeyLocation.HEADER, "https://api.clerk.com/v1");
+final OkHttpRequestAdapter adapter = new OkHttpRequestAdapter(authProvider);
+final ClerkClient client = new ClerkClient(adapter);
+```
 
 ## SDK Components
 
