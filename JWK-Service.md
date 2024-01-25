@@ -1,4 +1,4 @@
-# Using JWKService
+# Using JWKService class
 
 ## Overview
 
