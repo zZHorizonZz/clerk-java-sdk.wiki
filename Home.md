@@ -74,7 +74,7 @@ you want to know more you can check
 the [Kiota documentation](https://learn.microsoft.com/en-us/openapi/kiota/quickstarts/java).
 
 ```java
-final ApiKeyAuthenticationProvider authProvider = new ApiKeyAuthenticationProvider("token", "authorization", ApiKeyLocation.HEADER, "https://api.clerk.com/v1");
+final ApiKeyAuthenticationProvider authProvider = new ApiKeyAuthenticationProvider("private token", "authorization", ApiKeyLocation.HEADER);
 final OkHttpRequestAdapter adapter = new OkHttpRequestAdapter(authProvider);
 final ClerkClient client = new ClerkClient(adapter);
 ```
